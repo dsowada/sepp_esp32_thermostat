@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101215">
+<link rel="icon" href="data:,">
+<title>Smart Heating Control</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;
+ background:radial-gradient(ellipse at 50% 35%,#21252c,transparent 65%),#101215;
+ color:#f7f8fa;font:500 16px system-ui,sans-serif;font-variant-numeric:tabular-nums;
+ --accent:#8ccaff;--glow:#64b2ff1c;--dim:#aeb5bf}
+body.heating{--accent:#ff954d;--glow:#ff792729}
+main{width:min(92vw,420px);padding:24px 0}
+header,.brand,#link,.controls,#mode,footer{display:flex;align-items:center}
+header,.controls{justify-content:space-between}
+.brand{font-weight:750;letter-spacing:.18em;gap:9px}
+.brand svg,#mode svg{color:var(--accent)}
+#link{gap:7px;padding:6px 12px;font-size:13px;border-radius:20px;background:#ffffff0b;color:var(--dim)}
+#link::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+#link.online{color:#77e1b4;background:#47c69713}
+#link.offline,#error{color:#ffb0a1}
+h1{font-size:clamp(23px,6.7vw,30px);letter-spacing:-.04em;margin:19px 0;font-weight:650}
+section{padding:5% 5% 6%;background:linear-gradient(155deg,#25292f,#191c21);
+ border:1px solid #ffffff14;border-radius:32px;box-shadow:0 20px 50px #0003}
+.dial{position:relative;display:grid;place-items:center;aspect-ratio:1;
+ background:radial-gradient(circle,var(--glow),transparent 66%)}
+.scale{width:100%;position:absolute;inset:0;fill:none;stroke:#41464f;stroke-linecap:round}
+#arc{stroke:var(--accent)}
+#marker{stroke:var(--accent);fill:white;filter:drop-shadow(0 0 5px var(--accent))}
+.center{text-align:center}
+.label,footer{color:var(--dim);font-size:14px}
+.value{font-size:clamp(56px,17vw,80px);font-weight:550;letter-spacing:-.065em;line-height:1.28}
+.unit{font-size:.36em;vertical-align:super;letter-spacing:-.03em;margin-left:.1em}
+#mode{color:var(--accent);justify-content:center;gap:6px;font-weight:600}
+#mode svg{display:none}
+.heating #mode svg{display:block}
+.limit{position:absolute;bottom:7%;font-size:13px;color:var(--dim)}
+#low{left:16%}#high{right:16%}
+.controls{margin-top:-2%;text-align:center;position:relative}
+#room{font-size:23px;font-weight:600;margin-top:3px}
+button{display:grid;place-items:center;border:1px solid #ffffff14;border-radius:22px;
+ width:25%;height:68px;background:#353a42;color:white;cursor:pointer;touch-action:manipulation;transition:opacity .15s .1s;-webkit-tap-highlight-color:transparent}
+#plus{background:var(--accent);color:#171717}
+button:active:enabled{transform:scale(.94)}
+button:disabled{opacity:.42;cursor:default}
+button:focus-visible{outline:3px solid white;outline-offset:3px}
+footer{justify-content:center;gap:7px;margin:19px 0 0;font-size:13px}
+#error{text-align:center;min-height:1.5em;margin-top:6px;font-size:14px}
+@media(max-height:700px){main{padding:12px 0}.dial{max-width:310px;margin:auto}h1{margin:12px 0}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+<path d="M5 22C-1 14 12 13 6 5M13 24C6 15 21 11 14 2M21 21C16 15 27 12 22 6"/></svg>SEPP</div>
+<div id="link" role="status">Connecting</div>
+</header>
+<h1>Smart Heating Control</h1>
+<section aria-label="Thermostat">
+<div class="dial">
+<svg class="scale" viewBox="0 0 320 320" aria-hidden="true">
+<g transform="rotate(135 160 160)" stroke-width="9">
+<circle cx="160" cy="160" r="141" pathLength="400" stroke-dasharray="300 400"/>
+<circle id="arc" cx="160" cy="160" r="141" pathLength="400" stroke-dasharray="0 400" visibility="hidden"/>
+<circle cx="160" cy="160" r="121" pathLength="400" stroke-width="3" stroke-dasharray="0.1 5.9" stroke="#737983" stroke-dashoffset="0" clip-path="url(#ticks)"/>
+<clipPath id="ticks"><path d="M160 160L320 158V320H0V0H162Z"/></clipPath>
+<circle id="marker" cx="301" cy="160" r="8" stroke-width="4" visibility="hidden"/>
+</g></svg>
+<div class="center">
+<div class="label">Target temperature</div>
+<div class="value"><span id="target" aria-live="polite">–</span><span class="unit">°C</span></div>
+<div id="mode"><svg width="18" height="21" viewBox="0 0 20 24" fill="currentColor" aria-hidden="true">
+<path d="M9 1c1 6-7 9-7 15a8 8 0 1 0 16 0c0-4-2-7-4-9 0 3-1 4-2 5 1-5 0-8-3-11Z"/></svg><span id="state">–</span></div>
+</div>
+<span id="low" class="limit"></span><span id="high" class="limit"></span>
+</div>
+<div class="controls">
+<button id="minus" aria-label="Decrease target temperature" disabled><svg width="28" height="28" aria-hidden="true"><path d="M3 14H25" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+<div><div class="label">Room temperature</div><div id="room">– °C</div></div>
+<button id="plus" aria-label="Increase target temperature" disabled><svg width="28" height="28" aria-hidden="true"><path d="M3 14H25M14 3V25" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+</div>
+</section>
+<footer><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.8"/><path d="M8 4V8L11 10"/></svg>Last updated <time id="updated">–</time></footer>
+<div id="error" role="alert"></div>
+</main>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+let confirmed = null, busy = false, online = false;
+function buttons() {
+  const locked = busy || !online || !confirmed;
+  el('minus').disabled = locked || confirmed.targetTemperature <= confirmed.min;
+  el('plus').disabled = locked || confirmed.targetTemperature >= confirmed.max;
+}
+function render(data) {
+  const {currentTemperature: room, targetTemperature: target, heating, uptime, min, max, step} = data;
+  if (![room,target,uptime,min,max,step].every(Number.isFinite) || typeof heating !== 'boolean' ||
+      max <= min || step <= 0 || target < min || target > max || !Number.isInteger((target-min)/step))
+    throw new Error('Invalid status');
+  confirmed = data;
+  document.body.classList.toggle('heating',heating);
+  el('room').textContent = room.toFixed(1)+' °C';
+  el('target').textContent = target.toFixed(1);
+  el('state').textContent = heating ? 'Heating' : 'Idle';
+  el('low').textContent = min+'°';
+  el('high').textContent = max+'°';
+  const fraction = (target-min)/(max-min);
+  el('arc').setAttribute('stroke-dasharray', (300*fraction)+' 400');
+  el('marker').setAttribute('transform','rotate('+(270*fraction)+' 160 160)');
+  for (const id of ['arc','marker']) el(id).setAttribute('visibility','visible');
+  el('updated').textContent = new Date().toLocaleTimeString();
+}
+async function request(direction = 0) {
+  if (busy || (direction && !online)) return;
+  busy = true;
+  buttons();
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 3000);
+  let error = 'Connection lost';
+  try {
+    const options = {signal: controller.signal, cache: 'no-store', headers: {'X-SEPP-Poll':'1'}};
+    if (direction) {
+      options.method = 'POST';
+      options.headers = {'Content-Type':'application/json'};
+      if (Number.isInteger(confirmed.rev)) options.headers['X-SEPP-Revision'] = String(confirmed.rev);
+      options.body = JSON.stringify({targetTemperature:confirmed.targetTemperature + direction*confirmed.step});
+    }
+    const response = await fetch(direction ? '/api/temperature' : '/api/status',options);
+    const conflict = direction && response.status === 409;
+    if (!response.ok && !conflict) {
+      error = response.status === 503 ? 'Service unavailable' : 'Request failed (HTTP '+response.status+')';
+      throw new Error(error);
+    }
+    render(await response.json());
+    online = true;
+    el('error').textContent = conflict ? 'Target changed. Current value shown.' : '';
+  } catch {
+    online = false;
+    el('error').textContent = error;
+  } finally {
+    clearTimeout(timer);
+    busy = false;
+    el('link').textContent = online ? 'Online' : 'Offline';
+    el('link').className = online ? 'online' : 'offline';
+    buttons();
+  }
+}
+el('minus').onclick = () => request(-1);
+el('plus').onclick = () => request(1);
+let interval;
+function refresh() {
+  clearInterval(interval);
+  if (document.hidden) return;
+  request();
+  interval = setInterval(() => request(), 2000);
+}
+document.addEventListener('visibilitychange', refresh);
+window.addEventListener('online', refresh);
+window.addEventListener('pageshow', event => { if (event.persisted) refresh(); });
+refresh();
+</script>
+</body>
+</html>

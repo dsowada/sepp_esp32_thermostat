@@ -1,0 +1,6 @@
+Dec 11 13:40:01 omarchy kernel: usb 1-2: USB disconnect, device number 5
+Dec 11 13:40:01 omarchy kernel: ch341-uart ttyUSB0: ch341-uart converter now disconnected from ttyUSB0
+Dec 11 13:40:01 omarchy kernel: ch341 1-2:1.0: device disconnected
+Dec 11 13:40:51 omarchy kernel: wlo1: deauthenticating from 30:b5:c2:22:4e:7e by local choice (Reason: 3=DEAUTH_LEAVING)
+Dec 11 13:40:52 omarchy kernel: PM: suspend entry (deep)
+Dec 11 16:20:40 omarchy kernel: PM: suspend exit

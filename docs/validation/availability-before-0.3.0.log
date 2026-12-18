@@ -1,0 +1,61 @@
+1 8080/status 0.091s wifi_connected=True free_heap_bytes=169264 boot_id=966a6a6e51dbc6f7 service_starts=12
+2 80/ 3.056s ERROR timed out
+3 80/api/status 2.893s uptime=1197s
+4 80/api/status 0.087s uptime=1198s
+5 80/api/status 3.100s ERROR timed out
+6 80/api/status 3.049s ERROR timed out
+7 80/api/status 4.419s ERROR timed out
+8 80/api/status 3.929s ERROR timed out
+9 80/api/status 2.067s uptime=1216s
+10 80/api/status 0.074s uptime=1216s
+11 8080/status 0.157s wifi_connected=True free_heap_bytes=166532 boot_id=966a6a6e51dbc6f7 service_starts=12
+12 80/ 3.213s ERROR timed out
+13 80/api/status 3.816s ERROR timed out
+14 80/api/status 3.079s ERROR timed out
+15 80/api/status 0.882s uptime=1231s
+16 80/api/status 0.159s uptime=1232s
+17 80/api/status 0.128s uptime=1234s
+18 80/api/status 0.146s uptime=1236s
+19 80/api/status 0.088s uptime=1238s
+20 80/api/status 0.130s uptime=1240s
+21 8080/status 0.187s wifi_connected=True free_heap_bytes=169420 boot_id=966a6a6e51dbc6f7 service_starts=12
+22 80/ 3.269s ERROR timed out
+23 80/api/status 3.522s ERROR timed out
+24 80/api/status 1.008s uptime=1252s
+25 80/api/status 0.140s uptime=1253s
+26 80/api/status 3.116s ERROR timed out
+27 80/api/status 3.003s ERROR timed out
+28 80/api/status 3.430s ERROR timed out
+29 80/api/status 3.003s ERROR timed out
+30 80/api/status 3.003s ERROR timed out
+31 8080/status 4.637s SLOW wifi_connected=True free_heap_bytes=169832 boot_id=966a6a6e51dbc6f7 service_starts=12
+32 80/ 5.530s ERROR timed out
+33 80/api/status 2.426s uptime=1283s
+34 80/api/status 0.111s uptime=1283s
+35 80/api/status 0.146s uptime=1285s
+36 80/api/status 0.150s uptime=1287s
+37 80/api/status 0.176s uptime=1289s
+38 80/api/status 0.085s uptime=1291s
+39 80/api/status 3.157s SLOW uptime=1296s
+40 80/api/status 0.056s uptime=1296s
+41 8080/status 2.960s wifi_connected=True free_heap_bytes=169572 boot_id=966a6a6e51dbc6f7 service_starts=12
+42 80/ 3.003s ERROR timed out
+43 80/api/status 0.502s uptime=1305s
+44 80/api/status 0.134s uptime=1306s
+45 80/api/status 0.201s uptime=1308s
+46 80/api/status 0.122s uptime=1310s
+47 80/api/status 0.164s uptime=1312s
+48 80/api/status 0.178s uptime=1314s
+49 80/api/status 0.166s uptime=1316s
+50 80/api/status 0.116s uptime=1318s
+51 8080/status 0.222s wifi_connected=True free_heap_bytes=169560 boot_id=966a6a6e51dbc6f7 service_starts=12
+52 80/ 3.245s SLOW 8108 bytes, gzip=False
+53 80/api/status 0.041s uptime=1326s
+54 80/api/status 0.170s uptime=1328s
+55 80/api/status 0.118s uptime=1330s
+56 80/api/status 0.162s uptime=1332s
+57 80/api/status 0.098s uptime=1334s
+58 80/api/status 0.158s uptime=1336s
+59 80/api/status 0.115s uptime=1338s
+60 8080/status 0.339s wifi_connected=True free_heap_bytes=169560 boot_id=966a6a6e51dbc6f7 service_starts=12
+20/60 failed or >=3s

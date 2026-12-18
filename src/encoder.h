@@ -1,0 +1,8 @@
+#pragma once
+
+#include <stdint.h>
+
+namespace Encoder {
+void begin();
+int32_t takeSteps();
+} // namespace Encoder
